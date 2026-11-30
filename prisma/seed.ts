@@ -22,7 +22,7 @@ function requireEnv(name: string, ...aliases: string[]): string {
   }
   throw new Error(
     `Missing required environment variable: ${names.join(" or ")}\n` +
-      `Add it to your .env file. For Supabase, use the service_role / secret key from Dashboard → Settings → API.`,
+      `Add it to your .env file. For Supabase, use the secret key (sb_secret_...) from Dashboard → Settings → API Keys.`,
   );
 }
 
@@ -127,13 +127,13 @@ async function main() {
     "NEXT_PUBLIC_SUPABASE_URL",
     "SUPABASE_URL",
   );
-  const serviceRoleKey = requireEnv(
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "NEXT_SUPABASE_SECRET_KEY",
+  const secretKey = requireEnv(
     "SUPABASE_SECRET_KEY",
+    "NEXT_SUPABASE_SECRET_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
   );
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey, {
+  const supabase = createClient(supabaseUrl, secretKey, {
     auth: {
       autoRefreshToken: false,
       persistSession: false,
